@@ -62,6 +62,19 @@ window.SITE_CONFIG = {
   },
 
   /**
+   * 掲載・販売する媒体（実際に運用する媒体だけを記載してください）
+   * logo にロゴ画像のパス（例: "images/platforms/onlyfans.svg"）を入れると、
+   * 枠内に縦横比を保って表示されます。空の場合はプレースホルダーを表示します。
+   * name は募集要項・よくある質問の文章にも反映されます。
+   */
+  platforms: [
+    { name: "OnlyFans", logo: "" },
+    { name: "Fansly", logo: "" },
+    { name: "Patreon", logo: "" },
+    { name: "FANBOX", logo: "" },
+  ],
+
+  /**
    * 画像パス（例: "images/hero.jpg"）
    * 成人であること・商用利用許諾が確認された素材のみ使用してください。
    * 空の場合は上品なプレースホルダーを表示します。

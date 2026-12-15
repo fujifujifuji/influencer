@@ -93,6 +93,46 @@
   }
 
   /* ----------------------------------------------------------
+     掲載媒体（ロゴが未設定ならプレースホルダー）
+     ---------------------------------------------------------- */
+  function renderPlatforms() {
+    var section = document.getElementById("platforms");
+    var grid = document.getElementById("platform-grid");
+    var platforms = (get("platforms") || []).filter(function (p) { return p && p.name; });
+    if (!section || !grid || !platforms.length) return;
+
+    platforms.forEach(function (p) {
+      var item = document.createElement("li");
+      var frame = document.createElement("div");
+      frame.className = "platform__logo";
+      if (p.logo) {
+        var img = document.createElement("img");
+        img.src = p.logo;
+        img.alt = ""; // 直下に媒体名を表示するため装飾扱い
+        img.decoding = "async";
+        img.loading = "lazy";
+        frame.appendChild(img);
+      } else {
+        frame.classList.add("is-empty");
+        frame.setAttribute("aria-hidden", "true");
+        frame.innerHTML = '<svg class="icon"><use href="#i-image"/></svg>';
+      }
+      var name = document.createElement("p");
+      name.className = "platform__name";
+      name.textContent = p.name;
+      item.appendChild(frame);
+      item.appendChild(name);
+      grid.appendChild(item);
+    });
+    section.hidden = false;
+
+    var names = platforms.map(function (p) { return p.name; }).join("、");
+    document.querySelectorAll("[data-platform-names]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-platform-names").replace("{names}", names);
+    });
+  }
+
+  /* ----------------------------------------------------------
      ヘッダー・ナビゲーション
      ---------------------------------------------------------- */
   function initHeader() {
@@ -366,6 +406,7 @@
 
   applyConfig();
   renderImages();
+  renderPlatforms();
   initHeader();
   initReveal();
   initFixedCta();

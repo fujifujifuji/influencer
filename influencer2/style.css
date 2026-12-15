@@ -321,7 +321,7 @@ section[id], #top { scroll-margin-top: calc(var(--header-h) + 8px); }
    ============================================================ */
 .diagram {
   margin-top: 48px;
-  padding: 28px 20px;
+  padding: 28px 12px;
   border-radius: var(--radius-lg);
   background: var(--white);
   border: 1px solid var(--line);
@@ -332,39 +332,27 @@ section[id], #top { scroll-margin-top: calc(var(--header-h) + 8px); }
   font-size: 15px;
   margin-bottom: 20px;
 }
-.diagram__list { display: flex; flex-direction: column; align-items: stretch; }
-.diagram__node {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius);
-  background: var(--ivory);
+.diagram__svg { display: block; width: 100%; max-width: 360px; margin: 0 auto; }
+.diagram__node rect { fill: var(--ivory); stroke: var(--line); }
+.diagram__node--accent rect { fill: var(--pink-pale); stroke: none; }
+.diagram__node circle { fill: var(--white); }
+.diagram__node use {
+  fill: none;
+  stroke: var(--pink-deep);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.diagram__node--accent { background: var(--pink-pale); }
-.diagram__icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--pink-deep);
-  flex-shrink: 0;
-}
-.diagram__icon .icon { width: 22px; height: 22px; }
-.diagram__body { display: flex; flex-direction: column; line-height: 1.6; }
-.diagram__role { font-weight: 500; font-size: 15px; }
-.diagram__desc { font-size: 13px; color: var(--text-sub); }
-.diagram__arrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0 8px 28px;
-  font-size: 12px;
-  color: var(--text-sub);
-}
-.diagram__arrow .icon { color: var(--rose-beige); }
+.diagram__role { font-size: 13px; font-weight: 500; fill: var(--text); }
+.diagram__desc { font-size: 11px; fill: var(--text-sub); }
+.diagram__line { fill: none; stroke-width: 1.5; }
+.diagram__line--money { stroke: var(--pink-deep); }
+.diagram__line--work { stroke: var(--rose-beige); stroke-dasharray: 4 3; }
+.diagram__head--money { fill: var(--pink-deep); }
+.diagram__head--work { fill: var(--rose-beige); }
+.diagram__label { font-size: 12px; fill: var(--text); }
+.diagram__label--money { font-weight: 500; fill: var(--pink-deep); }
+.diagram__label-bg { fill: var(--white); }
 
 /* ============================================================
    Features
@@ -428,6 +416,37 @@ section[id], #top { scroll-margin-top: calc(var(--header-h) + 8px); }
   font-size: 14px;
   color: var(--pink-deep);
 }
+
+/* ============================================================
+   Platforms
+   ============================================================ */
+.platforms { margin-top: 48px; }
+.platforms__title {
+  margin-bottom: 20px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 18px;
+  text-align: center;
+}
+.platform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+}
+.platform__logo {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.platform__logo img { width: 100%; height: 54px; object-fit: contain; }
+.platform__logo.is-empty { border-style: dashed; border-color: var(--rose-beige); color: var(--rose-beige); }
+.platform__logo .icon { width: 28px; height: 28px; stroke-width: 1; }
+.platform__name { margin-top: 8px; font-size: 13px; line-height: 1.5; text-align: center; }
+.platforms__note { margin-top: 16px; font-size: 12px; color: var(--text-sub); text-align: center; }
 
 /* ============================================================
    Notice
