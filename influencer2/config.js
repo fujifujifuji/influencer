@@ -29,6 +29,11 @@ window.SITE_CONFIG = {
     email: "", // 例: "entry@example.com"（空の場合はメールリンクを表示しません）
   },
 
+  /** 規約類（privacy.html に表示） */
+  legal: {
+    privacyEnactedOn: "", // プライバシーポリシーの制定日 例: "20XX年X月X日"
+  },
+
   /**
    * 応募フォームの送信先 URL（POST / JSON）
    * 空の場合、フォーム送信は「準備中」と表示され、送信は行われません（成功を偽装しません）。
@@ -40,7 +45,7 @@ window.SITE_CONFIG = {
   /** 各種リンク（空の場合はリンクを無効表示にします） */
   links: {
     company: "", // 会社概要ページ
-    privacy: "", // プライバシーポリシー
+    privacy: "privacy.html", // プライバシーポリシー
     terms: "", // 利用規約
     line: "", // LINE公式アカウント URL（設定すると固定CTAにLINEボタンが表示されます）
   },
@@ -81,10 +86,8 @@ window.SITE_CONFIG = {
    */
   images: {
     hero: { src: "", alt: "やわらかな光の中で微笑む女性のポートレート" },
-    portrait: { src: "", alt: "ポートレート写真のイメージ" },
-    fashion: { src: "", alt: "ファッション写真のイメージ" },
-    swimwear: { src: "", alt: "水着写真のイメージ" },
     lingerie: { src: "", alt: "ランジェリー写真のイメージ" },
-    gravure: { src: "", alt: "グラビア写真のイメージ" },
+    sexy: { src: "", alt: "セクシー写真のイメージ" },
+    adult: { src: "", alt: "アダルト写真のイメージ" },
   },
 };

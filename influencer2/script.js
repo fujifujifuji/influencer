@@ -146,6 +146,8 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    if (!btn || !nav) return; // メニューのないページ（privacy.html）
+
     function setOpen(open) {
       nav.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
@@ -328,15 +330,11 @@
     }
 
     function collect() {
-      var genres = Array.prototype.slice
-        .call(form.querySelectorAll('input[name="genre"]:checked'))
-        .map(function (el) { return el.value; });
       var face = form.querySelector('input[name="face"]:checked');
       return {
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         sns: form.elements.sns.value.trim(),
-        genres: genres,
         face: face ? face.value : "",
         message: form.elements.message.value.trim(),
         agreements: {

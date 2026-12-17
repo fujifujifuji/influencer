@@ -935,3 +935,28 @@ section[id], #top { scroll-margin-top: calc(var(--header-h) + 8px); }
 }
 
 [hidden] { display: none !important; }
+
+/* ============================================================
+   プライバシーポリシー（privacy.html）
+   ============================================================ */
+.policy { font-size: 14px; }
+.policy h2 {
+  margin: 40px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.policy h3 { margin: 18px 0 6px; font-size: 14px; font-weight: 500; }
+.policy p + p, .policy ul + p { margin-top: 1em; }
+.policy p + ul { margin-top: 8px; }
+.policy li { position: relative; padding-left: 1.1em; }
+.policy li + li { margin-top: 4px; }
+.policy li::before { content: "・"; position: absolute; left: -0.2em; color: var(--pink-deep); }
+.policy__contact div { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.policy__contact dt { flex: 0 0 5em; color: var(--text-sub); }
+.policy__contact dd { min-width: 0; overflow-wrap: anywhere; }
+.policy .policy__date { margin-top: 24px; text-align: right; color: var(--text-sub); }
+.policy__back { margin-top: 48px; }
